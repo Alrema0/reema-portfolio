@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Mail, Linkedin, MapPin, Send, Phone, CheckCircle2, ShieldCheck, Clock, Calendar } from 'lucide-react';
+import { Mail, Linkedin, Github, MapPin, Send, Phone, CheckCircle2, ShieldCheck, Clock, Calendar } from 'lucide-react';
+import { LINKEDIN_URL, GITHUB_URL } from '../constants';
 import { useLanguage } from '../context/LanguageContext';
 
 const Contact: React.FC = () => {
@@ -100,6 +101,34 @@ const Contact: React.FC = () => {
                   </h4>
                   <a href="tel:+966551641847" className="text-sm font-bold text-slate-900 hover:text-blue-700 transition-colors" dir="ltr">
                     +966 551641847
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="bg-blue-50 p-3 rounded-2xl text-blue-700 shrink-0">
+                  <Linkedin size={20} />
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                    LinkedIn
+                  </h4>
+                  <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="text-sm font-bold text-slate-900 hover:text-blue-700 transition-colors" dir="ltr">
+                    linkedin.com/in/reema-a-46611a230
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="bg-blue-50 p-3 rounded-2xl text-blue-700 shrink-0">
+                  <Github size={20} />
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                    GitHub
+                  </h4>
+                  <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-sm font-bold text-slate-900 hover:text-blue-700 transition-colors" dir="ltr">
+                    github.com/Alrema0
                   </a>
                 </div>
               </div>

@@ -54,6 +54,7 @@ export interface Project {
   cardDescription?: LocalizedString;
   cardTags?: string[];
   pageRoute?: string;
+  githubUrl?: string;
 }
 
 export interface Service {

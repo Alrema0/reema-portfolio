@@ -1,7 +1,8 @@
 import React from 'react';
-import { Mail, Linkedin, MapPin, Cpu, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { Mail, Linkedin, Github, MapPin, Cpu, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import { LINKEDIN_URL, GITHUB_URL } from '../constants';
 
 const Footer: React.FC = () => {
   const { isAr } = useLanguage();
@@ -35,13 +36,22 @@ const Footer: React.FC = () => {
 
             <div className="flex items-center gap-3">
               <a 
-                href="https://linkedin.com" 
+                href={LINKEDIN_URL}
                 target="_blank" 
                 rel="noreferrer"
                 className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-blue-600 hover:border-blue-600 transition-all"
                 aria-label="LinkedIn"
               >
                 <Linkedin size={18} />
+              </a>
+              <a 
+                href={GITHUB_URL}
+                target="_blank" 
+                rel="noreferrer"
+                className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-blue-600 hover:border-blue-600 transition-all"
+                aria-label="GitHub"
+              >
+                <Github size={18} />
               </a>
               <a 
                 href="mailto:Reema0alf@gmail.com" 

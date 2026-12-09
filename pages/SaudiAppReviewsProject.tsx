@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, TrendingUp } from 'lucide-react';
+import { ArrowLeft, ArrowRight, TrendingUp, Github, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import topicsChartImg from '../topics_by_app.png';
 import tfidfConfusionImg from '../Screenshot 2026-10-31 184303.png';
@@ -134,6 +134,17 @@ const SaudiAppReviewsProject: React.FC = () => {
               ? 'تحليل المشاعر والموضوعات لمراجعات التطبيقات السعودية'
               : 'Sentiment and Topic Analysis of Saudi App Reviews'}
           </h1>
+
+          <a
+            href="https://github.com/Alrema0/saudi-apps-reviews-nlp"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 mb-5 px-4 py-2 bg-white text-slate-900 rounded-xl text-xs font-bold hover:bg-blue-50 transition-colors"
+          >
+            <Github size={15} />
+            <span>{isAr ? 'عرض الكود على GitHub' : 'View Code on GitHub'}</span>
+            <ExternalLink size={13} />
+          </a>
 
           <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80">
             {['Python', 'scikit-learn', 'Hugging Face', 'NLP'].map((tag) => (

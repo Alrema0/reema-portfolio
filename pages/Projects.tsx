@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Filter, Search, ShieldCheck, Layers, ArrowUpRight } from 'lucide-react';
-import { PROJECTS } from '../constants';
+import { Filter, Search, ShieldCheck, Layers, ArrowUpRight, Github } from 'lucide-react';
+import { PROJECTS, GITHUB_URL } from '../constants';
 import ProjectCard from '../components/ProjectCard';
 import ProjectModal from '../components/ProjectModal';
 import { useLanguage } from '../context/LanguageContext';
@@ -137,12 +137,23 @@ const Projects: React.FC = () => {
           </p>
         </div>
 
+        <div className="flex flex-wrap gap-3 shrink-0">
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-white text-slate-900 rounded-xl text-xs font-bold hover:bg-slate-200 transition-colors shrink-0"
+        >
+          <Github size={15} />
+          <span>{isAr ? 'جميع المشاريع على GitHub' : 'All Projects on GitHub'}</span>
+        </a>
         <a 
           href="#/contact" 
           className="px-6 py-3 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-500 transition-colors shrink-0"
         >
           {isAr ? 'طلب مناقشة فنية' : 'Request Technical Discussion'}
         </a>
+        </div>
       </div>
 
       {/* Project Case Study Modal */}

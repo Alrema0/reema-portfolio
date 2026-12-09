@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, TrendingUp } from 'lucide-react';
+import { ArrowUpRight, TrendingUp, Github } from 'lucide-react';
 import { Project } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -64,7 +64,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelectProject }) =
 
         {/* Footer with Tools & Button */}
         <div className="flex items-center justify-between border-t border-white/10 pt-4">
-          <div className={`flex flex-wrap gap-1.5 ${project.cardTags ? 'max-w-[78%]' : 'max-w-[70%]'}`}>
+          <div className={`flex flex-wrap gap-1.5 ${project.cardTags ? 'max-w-[66%]' : 'max-w-[60%]'}`}>
             {(project.cardTags ?? project.tools.slice(0, 3)).map((tool) => (
               <span 
                 key={tool} 
@@ -75,12 +75,37 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelectProject }) =
             ))}
           </div>
           
+          <div className="flex items-center gap-2 shrink-0">
+          {project.githubUrl && (
+            <span
+              role="link"
+              tabIndex={0}
+              title="GitHub"
+              aria-label="View code on GitHub"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                window.open(project.githubUrl, '_blank', 'noopener,noreferrer');
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  window.open(project.githubUrl, '_blank', 'noopener,noreferrer');
+                }
+              }}
+              className="w-10 h-10 bg-white/10 border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-slate-950 transition-all shadow-lg"
+            >
+              <Github size={17} />
+            </span>
+          )}
           <span 
             className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-slate-950 group-hover:bg-blue-600 group-hover:text-white transition-all transform group-hover:scale-110 shadow-lg shrink-0"
             aria-label="View Case Study"
           >
             <ArrowUpRight size={18} />
           </span>
+          </div>
         </div>
       </div>
     </>
