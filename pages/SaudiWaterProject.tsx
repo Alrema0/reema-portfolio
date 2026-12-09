@@ -185,8 +185,8 @@ const SaudiWaterProject: React.FC = () => {
           <SectionTitle num="01" title={isAr ? 'نظرة عامة' : 'Overview'} />
           <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
             {isAr
-              ? 'بحكم شغلي في مشروع مياه، حبيت أشوف الأرقام العامة بنفسي: كم لتر يستهلك الشخص يومياً في كل منطقة، وكيف تغير هذا مع السنين، وهل كان ممكن نتوقعه؟ أخذت بيانات الهيئة العامة للإحصاء ووزارة البيئة والمياه والزراعة من 2009 لين 2022، وحطيتها في قاعدة بيانات SQLite، وسويت أغلب التحليل بـ SQL، واستخدمت Python للتنبؤ والرسوم.'
-              : 'I work on a water project, so I wanted to look at the public numbers myself: how many litres does one person use per day in each region, how did that change over the years, and could it have been predicted? I took GASTAT and Ministry of Environment, Water & Agriculture data from 2009 to 2022, put it in a SQLite database, did most of the analysis in SQL, and used Python for the forecasting and charts.'}
+              ? 'المملكة من أكثر دول العالم جفافاً، فحبيت أشوف الأرقام العامة بنفسي: كم لتر يستهلك الشخص يومياً في كل منطقة، وكيف تغير هذا مع السنين، وهل كان ممكن نتوقعه؟ أخذت بيانات الهيئة العامة للإحصاء ووزارة البيئة والمياه والزراعة من 2009 لين 2022، وحطيتها في قاعدة بيانات SQLite، وسويت أغلب التحليل بـ SQL، واستخدمت Python للتنبؤ والرسوم.'
+              : 'Saudi Arabia is one of the driest countries in the world, so I wanted to look at the public numbers myself: how many litres does one person use per day in each region, how did that change over the years, and could it have been predicted? I took GASTAT and Ministry of Environment, Water & Agriculture data from 2009 to 2022, put it in a SQLite database, did most of the analysis in SQL, and used Python for the forecasting and charts.'}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
             {findings.map((f) => (
