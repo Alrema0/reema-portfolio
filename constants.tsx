@@ -10,6 +10,7 @@ import ticketAnalyticsImg1 from './eda_category_priority.png';
 import ticketAnalyticsImg2 from './correlation_heatmap.png';
 import ticketAnalyticsImg3 from './prediction_accuracy.png';
 import saudiAppTopicsImg from './topics_by_app.png';
+import waterRegionsImg from './water-consumption-regions.png';
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/reema-a-46611a230';
 export const GITHUB_URL = 'https://github.com/Alrema0';
@@ -106,6 +107,48 @@ export const HERO_METRICS: MetricItem[] = [
 ];
 
 export const PROJECTS: Project[] = [
+{
+  id: '8',
+  githubUrl: 'https://github.com/Alrema0/saudi-water-consumption-analysis',
+  title: {
+    en: 'Per-Capita Water Use Across Saudi Regions: Analysis & Forecast Backtest',
+    ar: 'استهلاك المياه للفرد في مناطق المملكة: تحليل واختبار للتنبؤ'
+  },
+  category: { en: 'Data Analysis & Forecasting', ar: 'تحليل البيانات والتنبؤ' },
+  industry: { en: 'Water & Utilities', ar: 'المياه والمرافق' },
+  clientType: { en: 'Public Data (GASTAT / MEWA)', ar: 'بيانات عامة (الإحصاء / وزارة البيئة)' },
+  businessProblem: {
+    en: 'Per-capita water use differs sharply between Saudi regions. Planners need to know where use is highest, where savings would have the most effect, and how reliable a forecast can be.',
+    ar: 'يختلف استهلاك الفرد للمياه كثيراً بين مناطق المملكة، ويحتاج المخططون لمعرفة أين الاستهلاك الأعلى، وأين يكون أثر التوفير أكبر، ومدى موثوقية التنبؤ.'
+  },
+  cardDescription: {
+    en: 'Official data for 13 regions (2009–2022) in SQL and Python: found 3 data anomalies, showed half of any saving comes from Riyadh and the Eastern Region, and tested 4 forecasting methods against real 2022 values.',
+    ar: 'بيانات رسمية لـ13 منطقة (2009–2022) بـ SQL وPython: اكتشاف 3 قيم شاذة، وإثبات أن نصف أي توفير يأتي من الرياض والشرقية، واختبار 4 طرق تنبؤ مقابل أرقام 2022 الفعلية.'
+  },
+  cardPill: { en: '13 Regions · 2009–2022', ar: '13 منطقة · 2009–2022' },
+  cardTags: ['SQL', 'Python', 'Forecasting'],
+  approach: {
+    en: 'Loaded GASTAT and MEWA tables into SQLite, used SQL window functions for growth, gaps, volatility and anomaly detection, then backtested four forecasting methods trained on 2009–2018 against 2022.',
+    ar: 'تحميل جداول الهيئة العامة للإحصاء ووزارة البيئة في SQLite، واستخدام دوال النوافذ في SQL للنمو والفجوات والتذبذب واكتشاف القيم الشاذة، ثم اختبار أربع طرق تنبؤ مدربة على 2009–2018 مقابل 2022.'
+  },
+  architecture: {
+    en: 'Official tables → CSV → SQLite → SQL analysis (window functions) → anomaly cleaning → forecast backtest (Python) → charts & interactive page',
+    ar: 'جداول رسمية ← CSV ← SQLite ← تحليل SQL (دوال النوافذ) ← معالجة القيم الشاذة ← اختبار التنبؤ (Python) ← رسوم وصفحة تفاعلية'
+  },
+  tools: ['SQL', 'SQLite', 'Python', 'Pandas', 'SciPy', 'Matplotlib'],
+  impact: {
+    en: 'Showed that Riyadh and the Eastern Region account for 50% of any per-capita saving, and that a simple forecast predicts large regions within 5% while small regions need range-based planning.',
+    ar: 'أظهر أن الرياض والشرقية تمثلان 50% من أي توفير في استهلاك الفرد، وأن التنبؤ البسيط يصيب المناطق الكبيرة بخطأ أقل من 5% بينما تحتاج المناطق الصغيرة تخطيطاً بنطاق.'
+  },
+  metrics: [
+    { kpi: '13', label: { en: 'Regions', ar: 'منطقة' } },
+    { kpi: '50%', label: { en: 'Saving from 2 Regions', ar: 'من التوفير من منطقتين' } },
+    { kpi: '10.5%', label: { en: 'Forecast Error', ar: 'خطأ التنبؤ' } }
+  ],
+  imageUrl: waterRegionsImg,
+  pageRoute: '/projects/saudi-water-consumption',
+  featured: true
+},
   
     {
   id: '1',

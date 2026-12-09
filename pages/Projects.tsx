@@ -13,10 +13,11 @@ const Projects: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   // Extract unique category keys or strings
-  const categories = ['All', 'Business Intelligence', 'SQL & Database', 'Python & Machine Learning', 'Arabic NLP', 'Process Automation', 'Excel & Data Analysis', 'Systems Analysis'];
+  const categories = ['All', 'Data Analysis & Forecasting', 'Business Intelligence', 'SQL & Database', 'Python & Machine Learning', 'Arabic NLP', 'Process Automation', 'Excel & Data Analysis', 'Systems Analysis'];
 
   const getCategoryLabel = (cat: string) => {
-    if (cat === 'All') return isAr ? 'الكل (7)' : 'All (7)';
+    if (cat === 'All') return isAr ? `الكل (${PROJECTS.length})` : `All (${PROJECTS.length})`;
+    if (cat === 'Data Analysis & Forecasting') return isAr ? 'تحليل البيانات والتنبؤ' : 'Analysis & Forecasting';
     if (cat === 'Business Intelligence') return isAr ? 'Power BI وذكاء الأعمال' : 'Power BI & BI';
     if (cat === 'SQL & Database') return isAr ? 'تحليل وقواعد بيانات SQL' : 'SQL & Databases';
     if (cat === 'Python & Machine Learning') return isAr ? 'تحليل وتنبؤ Python' : 'Python & Machine Learning';
