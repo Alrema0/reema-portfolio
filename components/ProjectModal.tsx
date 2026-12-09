@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, CheckCircle2, Copy, Check, Terminal, ExternalLink, Activity, ArrowRight, ArrowLeft, FileText, Download } from 'lucide-react';
+import { X, CheckCircle2, Copy, Check, Terminal, ExternalLink, Activity, ArrowRight, ArrowLeft, FileText, Download, Github } from 'lucide-react';
 import { Project } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -208,7 +208,19 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
 
         {/* Footer Actions */}
         <div className="bg-slate-50 px-6 sm:px-8 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 shrink-0">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs"
+              >
+                <Github size={15} />
+                <span>{isAr ? 'عرض الكود على GitHub' : 'View Code on GitHub'}</span>
+                <ExternalLink size={13} />
+              </a>
+            )}
             {project.fileAttachmentUrl ? (
               <a
                 href={project.fileAttachmentUrl}
@@ -220,7 +232,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
                 <span>{project.fileAttachmentLabel ? t(project.fileAttachmentLabel) : (isAr ? 'عرض ملف المشروع والمرفقات' : 'View Project File / Document')}</span>
                 <ExternalLink size={13} />
               </a>
-            ) : (
+            ) : !project.githubUrl && (
               <span className="text-xs text-slate-500 font-medium">
                 {isAr ? 'الملفات والمخططات التفصيلية متاحة عند الطلب' : 'Detailed project models and files available upon request'}
               </span>

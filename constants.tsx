@@ -10,6 +10,9 @@ import ticketAnalyticsImg1 from './eda_category_priority.png';
 import ticketAnalyticsImg2 from './correlation_heatmap.png';
 import ticketAnalyticsImg3 from './prediction_accuracy.png';
 import saudiAppTopicsImg from './topics_by_app.png';
+
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/reema-a-46611a230';
+export const GITHUB_URL = 'https://github.com/Alrema0';
 export const ACADEMIC_COURSES: CourseItem[] = [
   {
     title: { en: 'Google Data Analytics', ar: 'Google Data Analytics' },
@@ -250,6 +253,7 @@ DIVIDE([Total_Revenue], [Total_Target], 0)`
 },
 {
   id: '5',
+  githubUrl: 'https://github.com/Alrema0/it-project-analytics-sql',
   title: {
     en: 'IT Project & Resource Management Analytics (SQL)',
     ar: 'تحليل إدارة المشاريع والموارد التقنية (SQL)'
@@ -302,6 +306,7 @@ ORDER BY completion_rate_pct DESC;`
 },
 {
   id: '6',
+  githubUrl: 'https://github.com/Alrema0/it-ticket-resolution-analysis',
   title: {
     en: 'IT Support Ticket Analytics & Resolution Prediction (Python)',
     ar: 'تحليل تذاكر الدعم التقني والتنبؤ بوقت الحل (Python)'
@@ -356,6 +361,7 @@ mae = mean_absolute_error(y_test, y_pred)
 },
 {
   id: '7',
+  githubUrl: 'https://github.com/Alrema0/saudi-apps-reviews-nlp',
   title: {
     en: 'Sentiment and Topic Analysis of Saudi App Reviews',
     ar: 'تحليل المشاعر والموضوعات لمراجعات التطبيقات السعودية'

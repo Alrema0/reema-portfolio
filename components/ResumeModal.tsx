@@ -9,7 +9,6 @@ import {
   Loader2,
   CheckCircle2,
   FileText,
-  Layers,
   Briefcase,
 } from 'lucide-react';
 import { jsPDF } from 'jspdf';
@@ -150,8 +149,8 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
       }
 
       const fileName = isAr
-        ? 'Reema_Alfaifi_Portfolio_CV_AR.pdf'
-        : 'Reema_Alfaifi_Portfolio_CV_EN.pdf';
+        ? 'Reema_Alfaifi_CV_AR.pdf'
+        : 'Reema_Alfaifi_CV_EN.pdf';
 
       pdf.save(fileName);
       setDownloadSuccess(true);
@@ -201,13 +200,13 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
               <div>
                 <h2 className="text-xs sm:text-sm font-black tracking-wide text-white">
                   {isAr
-                    ? 'السيرة الذاتية وملف الأعمال الشامل (PDF)'
-                    : 'Full CV & Portfolio Dossier (PDF)'}
+                    ? 'السيرة الذاتية (PDF)'
+                    : 'Resume (PDF)'}
                 </h2>
                 <p className="text-[11px] text-slate-400">
                   {isAr
-                    ? '7 صفحات مرتبة تشمل الخبرات، الخدمات، وجميع المشاريع الـ 7 مع الصور والشرح'
-                    : '7 structured pages covering CV, services, and all 7 projects with visuals'}
+                    ? 'صفحتان: الخبرات والتعليم، المهارات والشهادات والمشاريع'
+                    : '2 pages: experience & education, skills, certifications & projects'}
                 </p>
               </div>
             </div>
@@ -286,15 +285,7 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 font-bold text-xs transition-colors shrink-0"
               >
                 <Briefcase size={13} />
-                <span>{isAr ? 'النبذة والخبرات والتعليم' : 'Profile & Experience'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection('pdf-section-services')}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 font-bold text-xs transition-colors shrink-0"
-              >
-                <Layers size={13} />
-                <span>{isAr ? 'المنهجية والمهارات والخدمات' : 'Skills & Services'}</span>
+                <span>{isAr ? 'الخبرات والتعليم' : 'Experience & Education'}</span>
               </button>
               <button
                 type="button"
@@ -302,7 +293,7 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 font-bold text-xs transition-colors shrink-0"
               >
                 <FileText size={13} />
-                <span>{isAr ? 'المشاريع مع الصور والشرح (7)' : 'Projects & Visuals (7)'}</span>
+                <span>{isAr ? 'المهارات والمشاريع' : 'Skills & Projects'}</span>
               </button>
             </div>
 
@@ -323,8 +314,8 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
           <div className="bg-white px-4 sm:px-6 py-3 border-t border-slate-200 flex items-center justify-between gap-3 shrink-0">
             <span className="text-[11px] text-slate-500 hidden sm:inline">
               {isAr
-                ? 'يتم حفظ الملف بصيغة A4 عالية الدقة مع كامل الصور والرسوم البيانية والشروحات.'
-                : 'Exports as a high-resolution multi-page A4 PDF with all charts, screenshots, and explanations.'}
+                ? 'يتم حفظ الملف بصيغة A4 عالية الدقة.'
+                : 'Exports as a high-resolution A4 PDF.'}
             </span>
 
             <div className="flex items-center gap-2.5 ms-auto">
@@ -344,8 +335,8 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
                     <Download size={14} />
                     <span>
                       {isAr
-                        ? 'تحميل السيرة وملف المشاريع (PDF)'
-                        : 'Download Full Portfolio & CV (PDF)'}
+                        ? 'تحميل السيرة الذاتية (PDF)'
+                        : 'Download Resume (PDF)'}
                     </span>
                   </>
                 )}
