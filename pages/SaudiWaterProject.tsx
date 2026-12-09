@@ -117,16 +117,16 @@ const SaudiWaterProject: React.FC = () => {
 
   const findings = isAr
     ? [
-        { kpi: '2 من 13', text: 'الرياض والشرقية فوق المعدل الوطني في كل سنة من 2009 إلى 2018.' },
-        { kpi: '50%', text: 'من أي توفير يأتي من الرياض والشرقية فقط، لأنهما تجمعان استهلاكاً عالياً و43% من السكان.' },
-        { kpi: '10.5%', text: 'متوسط خطأ أفضل طريقة تنبؤ لعام 2022 (موزون بعدد السكان)، والنماذج الأعقد لم تتفوق عليها.' },
-        { kpi: '3', text: 'قيم مشكوك فيها في البيانات الرسمية اكتشفتها بقاعدة SQL وعالجتها قبل التنبؤ.' },
+        { kpi: '2 من 13', text: 'الرياض والشرقية كانتا فوق المعدل الوطني كل سنة من 2009 لين 2018.' },
+        { kpi: '50%', text: 'من التوفير يجي من الرياض والشرقية، لأن استهلاكهم عالي وفيهم تقريباً 43% من السكان.' },
+        { kpi: '10.5%', text: 'نسبة الخطأ في توقع 2022 باستخدام آخر قيمة معروفة، وما قدرت الطرق الأعقد تتفوق عليها.' },
+        { kpi: '3', text: 'قيم في البيانات الرسمية شكلها غلط، طلعتها باستعلام SQL وعدلتها قبل التنبؤ.' },
       ]
     : [
-        { kpi: '2 of 13', text: 'Riyadh and the Eastern Region were above the national figure every year, 2009–2018.' },
-        { kpi: '50%', text: 'of any saving comes from Riyadh and the Eastern Region: high use plus 43% of the population.' },
-        { kpi: '10.5%', text: 'population-weighted error of the best 2022 forecast. More complex models did not beat it.' },
-        { kpi: '3', text: 'suspicious values in the official data, flagged with a SQL rule and cleaned before forecasting.' },
+        { kpi: '2 of 13', text: 'Riyadh and the Eastern Region were above the national average every year from 2009 to 2018.' },
+        { kpi: '50%', text: 'of the savings would come from Riyadh and the Eastern Region, since they use a lot and have about 43% of the population.' },
+        { kpi: '10.5%', text: 'error when predicting 2022 with the last known value. The more complex methods didn\'t do better.' },
+        { kpi: '3', text: 'values in the official data that look wrong. I found them with a SQL query and fixed them before forecasting.' },
       ];
 
   return (
@@ -147,7 +147,7 @@ const SaudiWaterProject: React.FC = () => {
         <div className="relative z-10">
           <div className="flex flex-wrap items-center gap-2.5 mb-4">
             <span className="px-3.5 py-1 bg-blue-600 text-white text-xs font-bold rounded-full tracking-wide">
-              {isAr ? 'تحليل بيانات وتنبؤ' : 'Data Analysis & Forecasting'}
+              {isAr ? 'تحليل بيانات' : 'Data Analysis'}
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-950/90 border border-blue-500/30 rounded-full text-blue-300 text-xs font-bold">
               <Droplets size={13} className="text-blue-400" />
@@ -156,8 +156,8 @@ const SaudiWaterProject: React.FC = () => {
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight mb-5">
             {isAr
-              ? 'استهلاك المياه للفرد في مناطق المملكة: تحليل واختبار للتنبؤ'
-              : 'Per-Capita Water Use Across Saudi Regions: Analysis & Forecast Backtest'}
+              ? 'كم يستهلك الفرد من المياه في كل منطقة؟'
+              : 'How Much Water Does One Person Use in Each Saudi Region?'}
           </h1>
           <a
             href={REPO_URL}
@@ -185,8 +185,8 @@ const SaudiWaterProject: React.FC = () => {
           <SectionTitle num="01" title={isAr ? 'نظرة عامة' : 'Overview'} />
           <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
             {isAr
-              ? 'كم لتر يستهلك الفرد يومياً في كل منطقة من مناطق المملكة الـ13؟ وكيف تغيّر ذلك؟ وهل يمكن التنبؤ به؟ جمعت بيانات الهيئة العامة للإحصاء ووزارة البيئة والمياه والزراعة من 2009 إلى 2022، وحمّلتها في قاعدة بيانات SQLite، وأجبت عن الأسئلة باستعلامات SQL، ثم اختبرت أربع طرق تنبؤ على 2009–2018 وقارنتها بالأرقام الفعلية لعام 2022.'
-              : 'How many litres does each person use per day in each of Saudi Arabia’s 13 regions, how has it changed, and can it be predicted? I combined GASTAT and Ministry of Environment, Water & Agriculture data for 2009–2022, loaded it into SQLite, answered the questions in SQL, then trained four forecasting methods on 2009–2018 and checked them against the real 2022 figures.'}
+              ? 'بحكم شغلي في مشروع مياه، حبيت أشوف الأرقام العامة بنفسي: كم لتر يستهلك الشخص يومياً في كل منطقة، وكيف تغير هذا مع السنين، وهل كان ممكن نتوقعه؟ أخذت بيانات الهيئة العامة للإحصاء ووزارة البيئة والمياه والزراعة من 2009 لين 2022، وحطيتها في قاعدة بيانات SQLite، وسويت أغلب التحليل بـ SQL، واستخدمت Python للتنبؤ والرسوم.'
+              : 'I work on a water project, so I wanted to look at the public numbers myself: how many litres does one person use per day in each region, how did that change over the years, and could it have been predicted? I took GASTAT and Ministry of Environment, Water & Agriculture data from 2009 to 2022, put it in a SQLite database, did most of the analysis in SQL, and used Python for the forecasting and charts.'}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
             {findings.map((f) => (
@@ -200,7 +200,7 @@ const SaudiWaterProject: React.FC = () => {
 
         {/* 2. Explore by region */}
         <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-          <SectionTitle num="02" title={isAr ? 'استكشف حسب المنطقة' : 'Explore by Region'} />
+          <SectionTitle num="02" title={isAr ? 'اختاري منطقة' : 'Pick a Region'} />
           <div className="flex flex-wrap gap-1.5 mb-5">
             {regions.map((r) => (
               <button
@@ -226,20 +226,20 @@ const SaudiWaterProject: React.FC = () => {
             <span className="inline-flex items-center gap-1.5"><span className="w-4 h-0.5 bg-blue-700 inline-block" />{regionName(regionId)}</span>
             <span className="inline-flex items-center gap-1.5"><span className="w-4 border-t-2 border-dashed border-slate-400 inline-block" />{isAr ? 'المملكة' : 'Kingdom'}</span>
             <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" />2022</span>
-            <span className="inline-flex items-center gap-1.5"><span className="w-3 h-3 rounded-full border-2 border-red-600 inline-block" />{isAr ? 'قيمة مشكوك فيها' : 'suspected anomaly'}</span>
+            <span className="inline-flex items-center gap-1.5"><span className="w-3 h-3 rounded-full border-2 border-red-600 inline-block" />{isAr ? 'قيمة شكلها غلط' : 'value that looks wrong'}</span>
           </div>
 
           <div className="grid grid-cols-3 gap-3 mt-5">
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
               <div className="text-lg font-black text-slate-900">{selected.series[9]}</div>
-              <div className="text-[11px] text-slate-500">{isAr ? 'لتر في 2018' : 'litres in 2018'}</div>
+              <div className="text-[11px] text-slate-500">{isAr ? 'لتر يومياً في 2018' : 'litres a day in 2018'}</div>
             </div>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
               <div className={`text-lg font-black ${selected.series[9] > kingdom2018 ? 'text-blue-700' : 'text-slate-900'}`}>
                 {selected.series[9] > kingdom2018 ? '+' : ''}
                 {Math.round((100 * (selected.series[9] - kingdom2018)) / kingdom2018)}%
               </div>
-              <div className="text-[11px] text-slate-500">{isAr ? 'مقارنة بالمعدل الوطني' : 'vs national figure'}</div>
+              <div className="text-[11px] text-slate-500">{isAr ? 'مقارنة بالمعدل الوطني' : 'vs national average'}</div>
             </div>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
               <div className="text-lg font-black text-slate-900">{selected.popShare}%</div>
@@ -250,11 +250,11 @@ const SaudiWaterProject: React.FC = () => {
 
         {/* 3. Savings scenario */}
         <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-          <SectionTitle num="03" title={isAr ? 'سيناريو التوفير: أين يكون الأثر الأكبر؟' : 'Savings Scenario: Where Does It Matter Most?'} />
+          <SectionTitle num="03" title={isAr ? 'لو قل الاستهلاك، وين بيفرق أكثر؟' : 'If Everyone Used Less, Where Would It Count?'} />
           <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
             {isAr
-              ? 'حرّكي المؤشر لتقليل استهلاك الفرد في كل المناطق بنفس النسبة. الحجم = اللترات للفرد × عدد السكان × 365.'
-              : 'Move the slider to cut per-capita use by the same % in every region. Volume = litres per person × population × 365.'}
+              ? 'حرك المؤشر عشان تقلل استهلاك الفرد بنفس النسبة في كل المناطق، وشوف كم مليون م³ بتنوفر في السنة. الحساب: لتر للفرد × عدد السكان × 365.'
+              : 'Move the slider to reduce use per person by the same percentage everywhere, and see how much water that saves in a year. The math: litres per person × population × 365.'}
           </p>
 
           <div className="flex items-center gap-4 mb-5">
@@ -273,11 +273,11 @@ const SaudiWaterProject: React.FC = () => {
           <div className="grid grid-cols-2 gap-3 mb-5">
             <div className="p-4 rounded-2xl bg-blue-600 text-white">
               <div className="text-2xl font-black tracking-tight">{Math.round(savings.total).toLocaleString('en-US')}</div>
-              <div className="text-xs text-blue-100">{isAr ? 'مليون م³ توفير سنوي' : 'million m³ saved per year'}</div>
+              <div className="text-xs text-blue-100">{isAr ? 'مليون م³ تنوفر في السنة' : 'million m³ saved a year'}</div>
             </div>
             <div className="p-4 rounded-2xl bg-slate-900 text-white">
               <div className="text-2xl font-black tracking-tight">{savings.top2Share.toFixed(0)}%</div>
-              <div className="text-xs text-slate-300">{isAr ? 'منها من الرياض والشرقية' : 'of it from Riyadh + Eastern'}</div>
+              <div className="text-xs text-slate-300">{isAr ? 'منها من الرياض والشرقية' : 'of that from Riyadh and Eastern'}</div>
             </div>
           </div>
 
@@ -297,18 +297,18 @@ const SaudiWaterProject: React.FC = () => {
           </div>
           <p className="text-[11px] text-slate-400 mt-3">
             {isAr
-              ? `للمقارنة: الزراعة استخدمت نحو ${sectorShare2018.agri.toFixed(0)}% من المياه العذبة في 2018، والاستخدام البلدي ${sectorShare2018.muni.toFixed(0)}%.`
-              : `For context: agriculture used about ${sectorShare2018.agri.toFixed(0)}% of fresh water in 2018; municipal use ${sectorShare2018.muni.toFixed(0)}%.`}
+              ? `للعلم: الزراعة استهلكت تقريباً ${sectorShare2018.agri.toFixed(0)}% من المياه العذبة في 2018، والاستهلاك البلدي حوالي ${sectorShare2018.muni.toFixed(0)}% بس.`
+              : `Worth knowing: agriculture used about ${sectorShare2018.agri.toFixed(0)}% of all fresh water in 2018. Municipal use was only around ${sectorShare2018.muni.toFixed(0)}%.`}
           </p>
         </section>
 
         {/* 4. Forecast backtest */}
         <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-          <SectionTitle num="04" title={isAr ? 'اختبار التنبؤ: هل كان يمكن توقع 2022؟' : 'Forecast Backtest: Could 2022 Have Been Predicted?'} />
+          <SectionTitle num="04" title={isAr ? 'هل كان ممكن نتوقع 2022؟' : 'Could 2022 Have Been Predicted?'} />
           <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
             {isAr
-              ? 'عشر قيم سنوية لكل منطقة بيانات قليلة جداً لنموذج معقد، لذا سألت سؤالاً عملياً: لو توقعت في 2018، أي طريقة بسيطة كانت ستكون الأقرب لعام 2022؟'
-              : 'Ten yearly values per region is too little for a complex model, so I asked a practical question: if I had forecast in 2018, which simple rule would have come closest to 2022?'}
+              ? 'عندي 10 قيم بس لكل منطقة، وهذا قليل على أي نموذج معقد. فسألت سؤال أبسط: لو توقعت في 2018 بطرق بسيطة، أي وحدة كانت بتطلع أقرب لأرقام 2022 الحقيقية؟'
+              : 'I only have 10 yearly values per region, which isn\'t enough for anything complicated. So I asked a simpler question: if I had made a forecast in 2018 with a few basic methods, which one would have landed closest to the real 2022 numbers?'}
           </p>
 
           <div className="overflow-x-auto rounded-2xl border border-slate-200 mb-5">
@@ -351,30 +351,30 @@ const SaudiWaterProject: React.FC = () => {
           <div className="p-5 bg-slate-50 border-s-4 border-blue-600 rounded-e-2xl mt-6">
             <p className="text-sm font-semibold text-slate-800 leading-relaxed">
               {isAr
-                ? 'المناطق الكبيرة مستقرة ويمكن التنبؤ بها (الرياض بخطأ 1.4%، الشرقية 4.5%)، أما المناطق الصغيرة فمتقلبة (الجوف 43%، الباحة 42%). على المستوى الوطني يكفي نموذج بسيط، أما للمناطق الصغيرة فيجب التخطيط بنطاق وليس برقم واحد.'
-                : 'Large regions are stable and predictable (Riyadh 1.4% off, Eastern 4.5%); small regions are volatile (Al-Jouf 43%, Al-Bahah 42%). A simple model is enough for national planning, but small regions should be planned with a range, not a single number.'}
+                ? 'توقعت إن طرق الاتجاه بتكون أفضل، بس طلع العكس: آخر قيمة معروفة كانت جيدة مثلها أو أحسن. المناطق الكبيرة كان توقعها سهل (الرياض أخطأ بـ1.4% بس، والشرقية بـ4.5%)، أما الصغيرة فتتذبذب كثير (الجوف 43%، الباحة 42%). يعني على مستوى المملكة يكفي توقع بسيط، أما المناطق الصغيرة فالأفضل نخطط لها بنطاق مو برقم واحد.'
+                : 'I expected the trend methods to win. They didn\'t: the last known value did just as well. The big regions were easy (Riyadh was only 1.4% off, the Eastern Region 4.5%), but the small ones jumped around a lot (Al-Jouf 43%, Al-Bahah 42%). So for the country as a whole a simple forecast works, but for small regions I\'d plan with a range instead of one number.'}
             </p>
           </div>
         </section>
 
         {/* 5. Method & data quality */}
         <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-          <SectionTitle num="05" title={isAr ? 'المنهجية وجودة البيانات' : 'Method & Data Quality'} />
+          <SectionTitle num="05" title={isAr ? 'كيف اشتغلت عليه' : 'How I Did It'} />
           <ol className="list-decimal ps-5 space-y-2.5 text-sm sm:text-base text-slate-700 leading-relaxed marker:font-bold marker:text-blue-700">
             {(isAr
               ? [
-                  'حوّلت جداول الهيئة العامة للإحصاء ووزارة البيئة إلى ملفات CSV وحمّلتها في SQLite بجداول منظمة.',
-                  'كتبت استعلامات SQL بدوال النوافذ (LAG / LEAD / SUM OVER) لحساب النمو السنوي والفجوة عن المعدل الوطني والتذبذب.',
-                  'قاعدة لاكتشاف القيم الشاذة: قيمة تبعد أكثر من 35% عن متوسط السنة السابقة واللاحقة بينما هما متقاربتان. ظهرت 3 قيم: القصيم 2017، الجوف 2017، جازان 2015.',
-                  'اختبرت 4 طرق تنبؤ (آخر قيمة، متوسط آخر 3 سنوات، اتجاه خطي، اتجاه Theil-Sen) وقستها بالخطأ المطلق والنسبي والموزون بالسكان.',
-                  'تحقق: إجمالي الاستهلاك المحسوب لعام 2022 (≈3,513 مليون م³) يطابق رقم الوزارة (3,511 مليون م³).',
+                  'نقلت جداول الهيئة العامة للإحصاء والوزارة لملفات CSV، وحطيتها في قاعدة SQLite.',
+                  'كتبت استعلامات SQL (استخدمت فيها LAG و LEAD و SUM OVER) عشان أحسب النمو، والفرق عن المعدل الوطني، وكم تتذبذب كل منطقة من سنة لسنة.',
+                  'لاحظت قيم غريبة، مثل القصيم اللي نزلت لـ124 في 2017 ورجعت 326 في 2018. فكتبت قاعدة تطلع أي قيمة تبعد أكثر من 35% عن السنة اللي قبلها واللي بعدها. طلعت 3 قيم: القصيم 2017، الجوف 2017، وجازان 2015.',
+                  'جربت 4 طرق للتنبؤ: آخر قيمة، متوسط آخر 3 سنوات، اتجاه خطي، واتجاه Theil-Sen. وقارنت كل وحدة بأرقام 2022.',
+                  'عشان أتأكد إن الأرقام صحيحة، حسبت إجمالي استهلاك 2022 وطلع تقريباً 3,513 مليون م³، ورقم الوزارة 3,511.',
                 ]
               : [
-                  'Converted the GASTAT and Ministry tables to CSV and loaded them into tidy SQLite tables.',
-                  'Wrote SQL with window functions (LAG / LEAD / SUM OVER) for growth, gap to national figure and volatility.',
-                  'Anomaly rule: a value more than 35% away from the average of the year before and after, while those two agree. Three were found: Al-Qassim 2017, Al-Jouf 2017, Jazan 2015.',
-                  'Tested 4 forecasting methods (last value, 3-year average, linear trend, Theil-Sen trend), scored with MAE, MAPE and population-weighted MAPE.',
-                  'Check: my estimated 2022 total (≈3,513 million m³) matches the Ministry’s 3,511 million m³.',
+                  'Moved the GASTAT and ministry tables into CSV files and loaded them into SQLite.',
+                  'Wrote SQL queries (using LAG, LEAD and SUM OVER) for growth, the gap to the national average, and how much each region moves from year to year.',
+                  'Some values looked off. Al-Qassim drops to 124 in 2017 and is back at 326 in 2018. So I wrote a rule that flags any value more than 35% away from the years around it. It caught three: Al-Qassim 2017, Al-Jouf 2017 and Jazan 2015.',
+                  'Tried 4 ways to forecast: last value, average of the last 3 years, a linear trend and a Theil-Sen trend, then compared each one with 2022.',
+                  'To check my numbers, I added up total use for 2022 and got about 3,513 million m³. The ministry\'s figure is 3,511.',
                 ]
             ).map((t, i) => (
               <li key={i} className="ps-1">{t}</li>
@@ -384,18 +384,18 @@ const SaudiWaterProject: React.FC = () => {
 
         {/* 6. Limitations */}
         <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-          <SectionTitle num="06" title={isAr ? 'القيود' : 'Limitations'} />
+          <SectionTitle num="06" title={isAr ? 'أشياء لازم تنتبه لها' : 'Things to Keep in Mind'} />
           <ul className="space-y-2 text-sm text-slate-600 leading-relaxed">
             {(isAr
               ? [
-                  'لا تتوفر بيانات 2019–2021 في المشروع، لذا يقفز الاختبار أربع سنوات.',
-                  'الأرقام لاستهلاك الشبكة البلدية؛ في بعض المناطق تعتمد أسر كثيرة على الصهاريج والآبار، فانخفاض الأرقام في الجنوب قد يعكس التغطية لا الاستهلاك.',
-                  'لم أقارن الرقم الوطني لعام 2022 لأن مصدر 2022 يعطي قيمة وطنية مختلفة لعام 2010؛ القيم الإقليمية فقط مطابقة بين المصدرين.',
+                  'ما عندي بيانات 2019 إلى 2021، فالاختبار ينتقل من 2018 لـ2022 مباشرة.',
+                  'الأرقام تغطي مياه الشبكة بس. في بعض المناطق ناس كثير يعتمدون على الوايتات والآبار، فممكن الأرقام المنخفضة في الجنوب سببها التغطية مو إن الناس يستهلكون أقل.',
+                  'ما قارنت الرقم الوطني لـ2022، لأن المصدر يعطي رقم وطني مختلف لـ2010 (272 بدل 231). أرقام المناطق متطابقة، بس الوطني لا.',
                 ]
               : [
-                  'There is no 2019–2021 data in the project, so the backtest jumps four years.',
-                  'These are municipal network figures. In some regions many households use water tanks or wells, so low southern values may reflect coverage, not lower use.',
-                  'The national 2022 figure is not compared, because the 2022 source gives a different national 2010 value; only the regional series match.',
+                  'I don\'t have 2019 to 2021, so the test jumps straight from 2018 to 2022.',
+                  'These numbers only cover network water. In some regions a lot of households use water tanks or wells, so the low numbers in the south might be about coverage, not people using less.',
+                  'I didn\'t compare the national 2022 figure, because that source has a different national value for 2010 (272 vs 231). The regional numbers match, the national one doesn\'t.',
                 ]
             ).map((t, i) => (
               <li key={i} className="flex items-start gap-2">

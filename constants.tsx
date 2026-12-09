@@ -111,25 +111,25 @@ export const PROJECTS: Project[] = [
   id: '8',
   githubUrl: 'https://github.com/Alrema0/saudi-water-consumption-analysis',
   title: {
-    en: 'Per-Capita Water Use Across Saudi Regions: Analysis & Forecast Backtest',
-    ar: 'استهلاك المياه للفرد في مناطق المملكة: تحليل واختبار للتنبؤ'
+    en: 'Water Use Per Person Across Saudi Regions',
+    ar: 'استهلاك الفرد للمياه في مناطق المملكة'
   },
-  category: { en: 'Data Analysis & Forecasting', ar: 'تحليل البيانات والتنبؤ' },
+  category: { en: 'Data Analysis', ar: 'تحليل البيانات' },
   industry: { en: 'Water & Utilities', ar: 'المياه والمرافق' },
   clientType: { en: 'Public Data (GASTAT / MEWA)', ar: 'بيانات عامة (الإحصاء / وزارة البيئة)' },
   businessProblem: {
-    en: 'Per-capita water use differs sharply between Saudi regions. Planners need to know where use is highest, where savings would have the most effect, and how reliable a forecast can be.',
-    ar: 'يختلف استهلاك الفرد للمياه كثيراً بين مناطق المملكة، ويحتاج المخططون لمعرفة أين الاستهلاك الأعلى، وأين يكون أثر التوفير أكبر، ومدى موثوقية التنبؤ.'
+    en: 'Water use per person is very different from one region to another. I wanted to know where it is highest, where cutting it would save the most, and whether it can be predicted.',
+    ar: 'استهلاك الفرد للمياه يختلف كثير من منطقة لمنطقة. حبيت أعرف وين أعلى استهلاك، ووين التوفير بيفرق أكثر، وهل ممكن نتوقعه.'
   },
   cardDescription: {
-    en: 'Official data for 13 regions (2009–2022) in SQL and Python: found 3 data anomalies, showed half of any saving comes from Riyadh and the Eastern Region, and tested 4 forecasting methods against real 2022 values.',
-    ar: 'بيانات رسمية لـ13 منطقة (2009–2022) بـ SQL وPython: اكتشاف 3 قيم شاذة، وإثبات أن نصف أي توفير يأتي من الرياض والشرقية، واختبار 4 طرق تنبؤ مقابل أرقام 2022 الفعلية.'
+    en: 'I looked at official water data for 13 regions from 2009 to 2022 using SQL and Python. Half of any savings would come from Riyadh and the Eastern Region, and I tested whether 2022 could have been predicted.',
+    ar: 'حللت بيانات المياه الرسمية لـ13 منطقة من 2009 لين 2022 بـ SQL و Python. طلع إن نص التوفير يجي من الرياض والشرقية، وجربت هل كان ممكن نتوقع أرقام 2022.'
   },
   cardPill: { en: '13 Regions · 2009–2022', ar: '13 منطقة · 2009–2022' },
   cardTags: ['SQL', 'Python', 'Forecasting'],
   approach: {
-    en: 'Loaded GASTAT and MEWA tables into SQLite, used SQL window functions for growth, gaps, volatility and anomaly detection, then backtested four forecasting methods trained on 2009–2018 against 2022.',
-    ar: 'تحميل جداول الهيئة العامة للإحصاء ووزارة البيئة في SQLite، واستخدام دوال النوافذ في SQL للنمو والفجوات والتذبذب واكتشاف القيم الشاذة، ثم اختبار أربع طرق تنبؤ مدربة على 2009–2018 مقابل 2022.'
+    en: 'Put the GASTAT and ministry tables in SQLite, used SQL to compare regions and catch values that looked wrong, then tried four simple forecasting methods on 2009–2018 and checked them against 2022.',
+    ar: 'حطيت جداول الهيئة العامة للإحصاء والوزارة في SQLite، واستخدمت SQL أقارن المناطق وأطلع القيم الغلط، بعدها جربت 4 طرق تنبؤ بسيطة على 2009–2018 وقارنتها بـ2022.'
   },
   architecture: {
     en: 'Official tables → CSV → SQLite → SQL analysis (window functions) → anomaly cleaning → forecast backtest (Python) → charts & interactive page',
@@ -137,8 +137,8 @@ export const PROJECTS: Project[] = [
   },
   tools: ['SQL', 'SQLite', 'Python', 'Pandas', 'SciPy', 'Matplotlib'],
   impact: {
-    en: 'Showed that Riyadh and the Eastern Region account for 50% of any per-capita saving, and that a simple forecast predicts large regions within 5% while small regions need range-based planning.',
-    ar: 'أظهر أن الرياض والشرقية تمثلان 50% من أي توفير في استهلاك الفرد، وأن التنبؤ البسيط يصيب المناطق الكبيرة بخطأ أقل من 5% بينما تحتاج المناطق الصغيرة تخطيطاً بنطاق.'
+    en: 'Riyadh and the Eastern Region would give half of any savings. A simple forecast got the big regions within 5%, but the small regions were too unpredictable for a single number.',
+    ar: 'الرياض والشرقية لحالهم يمثلون نص التوفير. التوقع البسيط أصاب المناطق الكبيرة بفرق أقل من 5%، أما الصغيرة فتتذبذب كثير وما ينفع نعطيها رقم واحد.'
   },
   metrics: [
     { kpi: '13', label: { en: 'Regions', ar: 'منطقة' } },
