@@ -119,17 +119,17 @@ export const PROJECTS: Project[] = [
   clientType: { en: 'Public Data (GASTAT / MEWA)', ar: 'بيانات عامة (الإحصاء / وزارة البيئة)' },
   businessProblem: {
     en: 'Water use per person is very different from one region to another. I wanted to know where it is highest, where cutting it would save the most, and whether it can be predicted.',
-    ar: 'استهلاك الفرد للمياه يختلف كثير من منطقة لمنطقة. حبيت أعرف وين أعلى استهلاك، ووين التوفير بيفرق أكثر، وهل ممكن نتوقعه.'
+    ar: 'يختلف استهلاك الفرد للمياه كثيراً بين المناطق. يهدف المشروع إلى معرفة أين يرتفع الاستهلاك، وأين يكون أثر التوفير أكبر، وهل يمكن توقعه.'
   },
   cardDescription: {
     en: 'I looked at official water data for 13 regions from 2009 to 2022 using SQL and Python. Half of any savings would come from Riyadh and the Eastern Region, and I tested whether 2022 could have been predicted.',
-    ar: 'حللت بيانات المياه الرسمية لـ13 منطقة من 2009 لين 2022 بـ SQL و Python. طلع إن نص التوفير يجي من الرياض والشرقية، وجربت هل كان ممكن نتوقع أرقام 2022.'
+    ar: 'تحليل بيانات المياه الرسمية لـ13 منطقة من 2009 إلى 2022 باستخدام SQL و Python. نصف أي توفير محتمل مصدره الرياض والشرقية، مع اختبار إمكانية توقع أرقام 2022.'
   },
   cardPill: { en: '13 Regions · 2009–2022', ar: '13 منطقة · 2009–2022' },
   cardTags: ['SQL', 'Python', 'Forecasting'],
   approach: {
     en: 'Put the GASTAT and ministry tables in SQLite, used SQL to compare regions and catch values that looked wrong, then tried four simple forecasting methods on 2009–2018 and checked them against 2022.',
-    ar: 'حطيت جداول الهيئة العامة للإحصاء والوزارة في SQLite، واستخدمت SQL أقارن المناطق وأطلع القيم الغلط، بعدها جربت 4 طرق تنبؤ بسيطة على 2009–2018 وقارنتها بـ2022.'
+    ar: 'نقل جداول الهيئة العامة للإحصاء والوزارة إلى SQLite، واستخدام SQL لمقارنة المناطق ورصد القيم غير المنطقية، ثم تجربة أربع طرق تنبؤ بسيطة على 2009–2018 ومقارنتها بأرقام 2022.'
   },
   architecture: {
     en: 'Official tables → CSV → SQLite → SQL analysis (window functions) → anomaly cleaning → forecast backtest (Python) → charts & interactive page',
@@ -138,12 +138,11 @@ export const PROJECTS: Project[] = [
   tools: ['SQL', 'SQLite', 'Python', 'Pandas', 'SciPy', 'Matplotlib'],
   impact: {
     en: 'Riyadh and the Eastern Region would give half of any savings. A simple forecast got the big regions within 5%, but the small regions were too unpredictable for a single number.',
-    ar: 'الرياض والشرقية لحالهم يمثلون نص التوفير. التوقع البسيط أصاب المناطق الكبيرة بفرق أقل من 5%، أما الصغيرة فتتذبذب كثير وما ينفع نعطيها رقم واحد.'
+    ar: 'تمثل الرياض والشرقية وحدهما نصف التوفير المحتمل. أصاب التوقع البسيط المناطق الكبيرة بفارق أقل من 5%، بينما تتذبذب المناطق الصغيرة بدرجة لا تسمح بالاعتماد على رقم واحد.'
   },
   metrics: [
     { kpi: '13', label: { en: 'Regions', ar: 'منطقة' } },
-    { kpi: '50%', label: { en: 'Saving from 2 Regions', ar: 'من التوفير من منطقتين' } },
-    { kpi: '10.5%', label: { en: 'Forecast Error', ar: 'خطأ التنبؤ' } }
+    { kpi: '2009–2022', label: { en: 'Years Covered', ar: 'الفترة' } }
   ],
   imageUrl: waterRegionsImg,
   pageRoute: '/projects/saudi-water-consumption',
